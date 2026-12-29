@@ -193,6 +193,39 @@ html[data-theme="light"] .moon-icon { display: block; }
 .back-to-top { color: var(--text-dim); font: 10px "IBM Plex Mono", monospace; text-decoration: none; }
 .back-to-top:hover { color: var(--accent); }
 
+
+/* Personal experiments / playground cards */
+.playground-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.playground-card .project-content { min-width: 0; }
+.playground-visual {
+  min-height: 220px; aspect-ratio: 16 / 9; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  isolation: isolate; padding: 28px; text-align: center;
+}
+.playground-window-label { position: absolute; top: 17px; left: 19px; z-index: 1; font: 9px "IBM Plex Mono", monospace; letter-spacing: .1em; opacity: .7; }
+.quran-visual { color: #e8e9d9; background: radial-gradient(ellipse at 50% 45%, #28564d 0%, #183b36 45%, #102724 100%); }
+.quran-visual::before, .quran-visual::after { position: absolute; z-index: -1; content: ""; width: 210px; height: 210px; border: 1px solid rgba(221,205,143,.18); transform: rotate(45deg); }
+.quran-visual::after { width: 170px; height: 170px; }
+.quran-symbol { color: #d7c68d; font-size: 28px; margin: 5px 0 9px; }
+.quran-verse { font: 500 clamp(17px, 2vw, 22px)/1.45 "Space Grotesk", sans-serif; letter-spacing: -.025em; }
+.quran-reference { margin-top: 12px; color: #d7c68d; font: 9px "IBM Plex Mono", monospace; letter-spacing: .12em; }
+.quran-controls { display: flex; gap: 7px; margin-top: 20px; }
+.quran-controls i { min-width: 26px; padding: 4px 7px; border: 1px solid rgba(231,226,197,.25); border-radius: 5px; font: normal 9px "IBM Plex Mono", monospace; }
+.jokes-visual { color: #252019; background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.5), transparent 22%), linear-gradient(135deg, #f4c76b, #ee986c 58%, #e77e78); }
+.jokes-visual .playground-window-label { color: rgba(37,32,25,.65); }
+.jokes-wordmark { margin-top: 10px; font: 700 clamp(32px, 4vw, 46px)/1 "Space Grotesk", sans-serif; letter-spacing: -.07em; }
+.jokes-wordmark span { color: #fff7df; }
+.jokes-copy { margin-top: 13px; font: 14px/1.5 "IBM Plex Sans", sans-serif; }
+.jokes-copy b { font-family: "Space Grotesk", sans-serif; font-size: 17px; }
+.jokes-button { width: fit-content; display: inline-flex; align-items: center; gap: 22px; margin-top: 19px; padding: 9px 12px; color: #fff7e8; background: #29251f; border-radius: 6px; font: 9px "IBM Plex Mono", monospace; letter-spacing: .06em; }
+.jokes-spark { position: absolute; color: rgba(255,250,225,.85); }
+.jokes-spark-one { top: 65px; right: 18%; font-size: 30px; }
+.jokes-spark-two { right: 12%; bottom: 38px; font-size: 22px; }
+@media (max-width: 760px) {
+  .playground-grid { grid-template-columns: 1fr; }
+  .playground-visual { min-height: 190px; }
+}
+
 @media (max-width: 980px) {
   .nav-wrap { gap: 14px; }
   .nav-link { padding-inline: 9px; font-size: 11px; }
